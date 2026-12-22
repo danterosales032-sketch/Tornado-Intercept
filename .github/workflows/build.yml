@@ -1,0 +1,15 @@
+name: Compilar 3DS
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          $DEVKITPRO/devkitARM/bin/arm-none-eabi-gcc -O2 -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -specs=3dsx.specs -I$DEVKITPRO/libctru/include main.c -o juego.elf -L$DEVKITPRO/libctru/lib -lcitro2d -lcitro3d -lctru -lm
+          $DEVKITPRO/tools/bin/3dsxtool juego.elf TornadoIntercept.3dsx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TornadoIntercept
+          path: TornadoIntercept.3dsx
