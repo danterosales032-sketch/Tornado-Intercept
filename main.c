@@ -291,31 +291,6 @@ int main(void) {
             tx += sinf(th) * vt * dt;
             tz += cosf(th) * vt * dt;
 
-            px += sinf(h) * speed * MPH * dt;
-            pz += cosf(h) * speed * MPH * dt;
-
-            /* escombros */
-            spark -= dt;
-            if (wind > 104 && (timer -= dt) < 0) {
-                timer = 2 + rand() % 3;
-                int e = rand() % 4;
-                spark = 0.4f;
-                msg = "Un escombro golpeo la cupula!";
-                if (e == 1 && door) { broken = 1; msg = "Camara danada! Manten B"; }
-                if (e == 2 && door) { door = 0; msg = "Puerta cerrada! Cruceta arriba"; }
-                if (e == 3 && anchored && spikes) { spikes = 0; msg = "Se rompieron los spikes!"; }
-            }
-            if (anchored && !spikes && wind > 104) {
-                px += (tx - px) / (dist + 1) * 1.5f * dt;
-                pz += (tz - pz) / (dist + 1) * 1.5f * dt;
-            }
-            if (foot && wind > 104) state = 3;
-
-            float want = atan2f(px - tx, pz - tz);
-            th += sinf(want - th) * 0.15f * dt;
-            tx += sinf(th) * 35 * MPH * dt;
-            tz += cosf(th) * 35 * MPH * dt;
-
             for (int i = 0; i < probes; i++)
                 if (hypotf(tx - sx[i], tz - sz[i]) < R) hit[i] = 1;
             if ((held & KEY_R) && dist < R && !foot && door && !broken) rec += dt;
